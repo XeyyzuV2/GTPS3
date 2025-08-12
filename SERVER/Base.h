@@ -1,8 +1,7 @@
 ﻿#pragma once
 using json = nlohmann::json;
 BYTE* item_data;
-BYTE* rat_data;
-int item_hash, item_data_size, rat_data_size, rat_hash;
+int item_hash, item_data_size;
 vector<string> swear_words = {}, splicing, combining, combusting, crystals;
 ENetHost* server;
 string documents = "C:/Users/SrMotion/Desktop/SERVER/x64/Release";
@@ -1200,27 +1199,6 @@ int items_dat() {
 	memcpy(&itemCount, data + memPos, 4);
 	const string key_ = "PBG892FXX982ABC*";
 	memPos += 4;
-	{
-		string n_ = documents + "/db/items/rat.dat";
-		ifstream file(n_, ios::binary | ios::ate);
-		__int64 size = file.tellg(); // buvo int size = file.tellg();
-		if (size == -1) return -1;
-		rat_data_size = (int)size;
-		char* data = new char[size];
-		file.seekg(0, ios::beg);
-		file.read((char*)(data), size);
-		rat_data = new BYTE[60 + size];
-		int MessageType = 0x4, PacketType = 0x10, NetID = -1, CharState = 0x8;
-		memset(rat_data, 0, 60);
-		memcpy(rat_data, &MessageType, 4);
-		memcpy(rat_data + 4, &PacketType, 4);
-		memcpy(rat_data + 8, &NetID, 4);
-		memcpy(rat_data + 16, &CharState, 4);
-		memcpy(rat_data + 56, &size, 4);
-		file.seekg(0, std::ios::beg);
-		file.read((char*)(rat_data + 60), size);
-		rat_hash = get_hash((unsigned char*)data, (const int)size);
-	}
 	for (int i = 0; i < itemCount; i++) {
 		ItemDB def;
 		memcpy(&def.id, data + memPos, 4);

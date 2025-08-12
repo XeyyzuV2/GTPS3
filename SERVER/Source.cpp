@@ -4102,15 +4102,6 @@ int main() {
 							if (login_count < 10) {
 								packet_(peer, "action|log\nmsg|One moment, updating item data...");
 								sendItemDataToPeer(peer);
-								/*
-								if (pInfo(peer)->world.empty()) {
-									//enet_peer_send(peer, 0, enet_packet_create((pInfo(peer)->upload ? rat_data : item_data), (pInfo(peer)->upload ? rat_data_size : item_data_size) + 60, ENET_PACKET_FLAG_RELIABLE));
-									if (pInfo(peer)->upload) {
-										enet_peer_send(peer, 0, enet_packet_create(item_data, item_data_size + 60, ENET_PACKET_FLAG_RELIABLE));
-										pInfo(peer)->upload = false;
-									}
-									enet_peer_disconnect_later(peer, 0);
-								}*/
 								enet_host_flush(server);
 							}
 							else packet_(peer, "action|log\nmsg|CT:[S]_ `4OOPS:`` Too many people logging in at once. Please press `5CANCEL`` and try again in a few seconds.", "");
